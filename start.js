@@ -22,7 +22,7 @@
     else { const w = wait.get(m.id); wait.delete(m.id); if (w) m.stopped ? w[1](new Error('stopped')) : w[0](m); }
   };
 
-  // ---- the pages of v3.0 ask /api/...; here the answer comes from Python in this browser
+  // ---- the pages of v3.1 ask /api/...; here the answer comes from Python in this browser
   const ask = (method, path, body) => new Promise((ok, no) => { if (dead) return no(new Error(dead)); const id = ++count; wait.set(id, [ok, no]); worker.postMessage({ id, method, path, body }, body ? [body.buffer] : []); });
   const real = window.fetch.bind(window);
   window.fetch = async (url, o = {}) => {
